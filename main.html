@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belajar Coding</title>
+<style>
+:root{--bg:#0e1736;--bg2:#16224b;--ink:#eef0ff;--dim:#4a5888;--amber:#ffb347;--mint:#62e6cf;--pink:#ff7aa8;--line:#2b3a74;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+#glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(98,230,207,.13),transparent 60%)}
+#grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(circle at var(--mx,50%) var(--my,30%),#000,transparent 55%);mask-image:radial-gradient(circle at var(--mx,50%) var(--my,30%),#000,transparent 55%)}
+main,nav,#bar{position:relative;z-index:1}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--mint),var(--amber),var(--pink));z-index:30}
+nav{position:fixed;right:1.6rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:30}
+nav a{width:12px;height:12px;border-radius:50%;border:2px solid var(--dim);display:block;transition:.3s;position:relative}
+nav a.on{background:var(--amber);border-color:var(--amber);transform:scale(1.35)}
+nav a::before{content:attr(data-l);position:absolute;right:24px;top:-5px;font-size:.8rem;color:var(--ink);opacity:0;transform:translateX(8px);transition:.25s;white-space:nowrap;pointer-events:none}
+nav a:hover::before{opacity:1;transform:none}
+section{min-height:100vh;padding:12vh 9vw;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(2.6rem,7.2vw,7.2rem);line-height:.98;margin:0 0 1.4rem;letter-spacing:-.035em}
+h2{font-size:clamp(2rem,5vw,4rem);margin:0 0 1.2rem;letter-spacing:-.025em;line-height:1.05}
+.lead{max-width:34rem;font-size:1.2rem;color:#b9c0ea}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:4vw;align-items:center}
+.sub{color:var(--mint);margin:0 0 1rem}
+/* editor */
+.editor{background:#091030;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px #000,0 0 0 1px rgba(98,230,207,.08);transform-style:preserve-3d;transition:transform .15s}
+.tabs{display:flex;align-items:center;gap:8px;padding:.75rem 1rem;background:#0d1740}
+.tabs i{width:12px;height:12px;border-radius:50%;background:var(--pink)}
+.tabs i:nth-child(2){background:var(--amber)}.tabs i:nth-child(3){background:var(--mint)}
+.tabs span{margin-left:auto;font-size:.8rem;color:var(--dim)}
+pre{margin:0;padding:1.3rem 1.4rem;min-height:15rem;font-size:1rem;line-height:1.7;white-space:pre-wrap;overflow-x:auto}
+.cm{color:#5b6aa0;font-style:italic}.k{color:var(--pink)}.s{color:var(--mint)}.f{color:var(--amber)}.n{color:#9db4ff}
+.caret{display:inline-block;width:.6ch;height:1.1em;background:var(--amber);vertical-align:-.2em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.out{padding:.9rem 1.4rem;border-top:1px solid var(--line);color:var(--mint);min-height:3.2rem;font-size:.95rem}
+.hint{margin-top:2.2rem;color:var(--amber);animation:bob 1.8s ease-in-out infinite;display:inline-block}
+@keyframes bob{50%{transform:translateY(10px)}}
+/* teks menyala */
+.reveal{font-size:clamp(1.6rem,3.8vw,3.4rem);line-height:1.3;font-weight:600;max-width:60rem}
+.reveal span{color:var(--dim);transition:color .25s,text-shadow .25s}
+.reveal span.on{color:var(--ink)}.reveal span.on.hl{color:var(--amber);text-shadow:0 0 22px rgba(255,179,71,.5)}
+/* langkah sticky */
+.story{display:grid;grid-template-columns:1fr 1.2fr;gap:6vw;align-items:start;min-height:auto}
+.story .stick{position:sticky;top:20vh}
+.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transform:translateX(30px);transition:.5s;border-left:3px solid var(--line);padding-left:2rem}
+.step.on{opacity:1;transform:none;border-color:var(--amber)}
+.step h3{font-size:2rem;margin:0 0 .5rem}.step p{margin:0;color:#b9c0ea;max-width:30rem;font-size:1.1rem}
+/* horizontal pinned */
+#hs{height:320vh;padding:0;display:block;min-height:0}
+#hs .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2rem}
+#hs .head{padding:0 9vw}
+#track{display:flex;gap:2rem;padding:0 9vw;will-change:transform}
+.card{flex:0 0 clamp(260px,26vw,380px);height:340px;background:linear-gradient(160deg,var(--bg2),#0f1840);border:2px solid var(--c);border-radius:26px;padding:1.8rem;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .15s,box-shadow .3s;transform-style:preserve-3d;position:relative;overflow:hidden}
+.card:hover{box-shadow:0 20px 60px -20px var(--c)}
+.card .ic{position:absolute;top:1rem;right:1.4rem;font-size:5.5rem;font-weight:700;color:var(--c);opacity:.18}
+.card b{font-size:2.3rem;color:var(--c);line-height:1.1}
+.card p{margin:.6rem 0 0;color:#b9c0ea}
+/* angka */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;max-width:56rem}
+.stats b{display:block;font-size:clamp(2.4rem,6vw,5rem);line-height:1;color:var(--mint)}
+.stats span{color:#b9c0ea}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:1rem 0;margin:0 -9vw 4rem}
+.marquee div{display:inline-block;animation:run 24s linear infinite;font-size:clamp(1.8rem,5vw,3.6rem);font-weight:700;color:transparent;-webkit-text-stroke:1.5px var(--mint)}
+@keyframes run{to{transform:translateX(-50%)}}
+.btn{align-self:flex-start;margin-top:1.6rem;background:var(--amber);color:#1a1200;border:0;border-radius:999px;padding:1rem 2.1rem;font:700 1rem inherit;cursor:pointer;transition:box-shadow .2s}
+.btn:hover{box-shadow:0 14px 30px -10px var(--amber)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+@media(max-width:900px){
+.hero,.story{grid-template-columns:1fr}.story .stick{position:static}nav{display:none}
+section{padding:10vh 6vw}
+#hs{height:auto;padding:10vh 0}#hs .pin{position:static;height:auto}
+#track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-bottom:1rem}.card{scroll-snap-align:center}
+.stats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="grid"></div><div id="glow"></div>
+<nav id="nav">
+<a href="#a" data-l="Awal"></a><a href="#b" data-l="Ide"></a><a href="#c" data-l="Langkah"></a><a href="#hs" data-l="Bahasa"></a><a href="#e" data-l="Mulai"></a>
+</nav>
+<main>
+<section id="a" class="hero">
+  <div>
+    <p class="sub mono">$ mulai --belajar</p>
+    <h1 class="decode" data-text="Tulis kode.">Tulis kode.</h1>
+    <h1 class="decode" data-text="Ubah dunia." style="color:var(--amber)">Ubah dunia.</h1>
+    <p class="lead">Dari baris pertama sampai aplikasi pertamamu. Semua dimulai dari satu file kosong.</p>
+    <span class="hint mono">scroll ↓</span>
+  </div>
+  <div class="editor tilt" data-t="6">
+    <div class="tabs"><i></i><i></i><i></i><span class="mono" id="fname">halo.js</span></div>
+    <pre class="mono" id="code"></pre>
+    <div class="out mono" id="out">&nbsp;</div>
+  </div>
+</section>
+
+<section id="b">
+  <div class="reveal" id="rev">Coding bukan sihir. Ia hanyalah <em class="h">instruksi kecil</em> yang kamu susun satu per satu sampai komputer mengerti maumu. Mulai dari <em class="h">satu baris</em>, lalu tumbuh menjadi <em class="h">aplikasi nyata</em> yang dipakai banyak orang.</div>
+</section>
+
+<section id="c" class="story">
+  <div class="stick">
+    <h2 class="decode" data-text="Empat langkah.">Empat langkah.</h2>
+    <p class="lead">Dari nol sampai karyamu tayang. Scroll untuk melihat tiap tahap.</p>
+  </div>
+  <div>
+    <div class="step"><h3>Tulis</h3><p>Ketik instruksi pertamamu di editor. Salah ketik itu wajar dan itu cara belajar tercepat.</p></div>
+    <div class="step"><h3>Jalankan</h3><p>Lihat hasilnya langsung. Setiap perubahan kecil memberi umpan balik yang jelas.</p></div>
+    <div class="step"><h3>Perbaiki</h3><p>Baca pesan error dengan tenang. Hampir selalu ia menunjuk baris yang perlu diubah.</p></div>
+    <div class="step"><h3>Tayangkan</h3><p>Bagikan tautannya. Karyamu jadi nyata saat orang lain bisa membukanya.</p></div>
+  </div>
+</section>
+
+<section id="hs">
+  <div class="pin">
+    <div class="head"><h2 class="decode" data-text="Pilih bahasamu." style="margin:0">Pilih bahasamu.</h2><p class="lead" style="margin:.5rem 0 0">Scroll atau geser ke samping.</p></div>
+    <div id="track">
+      <div class="card tilt" data-t="10" style="--c:var(--amber)"><span class="ic mono">JS</span><b>JavaScript</b><p>Membuat website hidup: tombol, animasi, dan game di browser.</p></div>
+      <div class="card tilt" data-t="10" style="--c:var(--mint)"><span class="ic mono">Py</span><b>Python</b><p>Ramah pemula. Cocok untuk otomatisasi, data, dan AI.</p></div>
+      <div class="card tilt" data-t="10" style="--c:var(--pink)"><span class="ic mono">&lt;/&gt;</span><b>HTML &amp; CSS</b><p>Kerangka dan gaya setiap halaman web, seperti halaman ini.</p></div>
+      <div class="card tilt" data-t="10" style="--c:#9db4ff"><span class="ic mono">Kt</span><b>Kotlin</b><p>Membangun aplikasi Android yang mulus.</p></div>
+      <div class="card tilt" data-t="10" style="--c:#ffd36e"><span class="ic mono">db</span><b>SQL</b><p>Bertanya ke database dan mendapat jawaban cepat.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="e">
+  <div class="marquee"><div>JAVASCRIPT • PYTHON • HTML • CSS • KOTLIN • SQL • REACT • GIT • JAVASCRIPT • PYTHON • HTML • CSS • KOTLIN • SQL • REACT • GIT •&nbsp;</div></div>
+  <h2 class="decode" data-text="Mulai hari ini.">Mulai hari ini.</h2>
+  <p class="lead">Satu proyek kecil lebih berharga daripada seratus tutorial yang hanya ditonton.</p>
+  <div class="stats">
+    <div><b data-n="1">0</b><span>baris untuk program pertamamu</span></div>
+    <div><b data-n="30">0</b><span>menit sehari sudah cukup</span></div>
+    <div><b data-n="100">0</b><span>persen bisa dipelajari gratis</span></div>
+  </div>
+  <button class="btn" id="top">Kembali ke atas ↑</button>
+</section>
+</main>
+
+<script>
+(function(){
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,desk=function(){return innerWidth>900};
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.from(document.querySelectorAll(s))};
+var chars="!<>-_\\/[]{}=+*^?#01";
+
+/* spotlight mengikuti mouse */
+addEventListener("pointermove",function(e){var s=document.documentElement.style;s.setProperty("--mx",e.clientX+"px");s.setProperty("--my",e.clientY+"px")},{passive:true});
+
+/* teks acak lalu terbaca */
+function decode(el){var t=el.dataset.text,i=0;if(reduce){el.textContent=t;return}
+var id=setInterval(function(){el.textContent=t.split("").map(function(c,n){return c===" "?" ":(n<i?c:chars[Math.floor(Math.random()*chars.length)])}).join("");if(i++>=t.length)clearInterval(id)},45)}
+var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){decode(e.target);seen.unobserve(e.target)}})},{threshold:.6});
+$$(".decode").forEach(function(h){seen.observe(h)});
+
+/* editor: mengetik beberapa contoh kode bergantian */
+var snippets=[
+{f:"halo.js",c:'// sapa dunia\nconst nama = "Dunia";\n\nfunction sapa(x) {\n  return `Halo, ${x}!`;\n}\nconsole.log(sapa(nama));',o:"> Halo, Dunia!"},
+{f:"hitung.py",c:'# jumlahkan 1 sampai 5\ntotal = 0\nfor i in range(1, 6):\n    total += i\n\nprint("Total:", total)',o:">>> Total: 15"},
+{f:"gaya.css",c:'/* tombol yang hidup */\n.tombol {\n  background: #ffb347;\n  border-radius: 999px;\n  transition: transform .2s;\n}',o:"✓ tombol siap dipakai"}];
+var code=$("#code"),out=$("#out"),fname=$("#fname");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function hl(s){return esc(s).replace(/(\/\/.*|\/\*.*?\*\/|#.*)|("[^"\n]*"?|`[^`\n]*`?)|\b(const|let|function|return|for|in|if|else|print|range)\b|\b(\d+)\b|\b([a-zA-Z_.][\w.-]*)(?=\()/g,function(m,a,b,c,d,e){
+return a?'<span class="cm">'+m+'</span>':b?'<span class="s">'+m+'</span>':c?'<span class="k">'+m+'</span>':d?'<span class="n">'+m+'</span>':'<span class="f">'+m+'</span>'})}
+var si=0,ci=0,timer;
+function play(){var sn=snippets[si];fname.textContent=sn.f;out.innerHTML="&nbsp;";ci=0;
+(function step(){code.innerHTML=hl(sn.c.slice(0,ci))+'<span class="caret"></span>';
+if(ci++<sn.c.length){timer=setTimeout(step,reduce?0:32)}else{
+setTimeout(function(){out.textContent=sn.o},500);
+setTimeout(function(){si=(si+1)%snippets.length;play()},3800)}})()}
+play();
+
+/* teks menyala kata demi kata */
+var rev=$("#rev"),words=[];
+(function split(node){Array.from(node.childNodes).forEach(function(c){
+if(c.nodeType===3){var f=document.createDocumentFragment();
+c.textContent.split(/(\s+)/).forEach(function(w){if(!w.trim()){f.appendChild(document.createTextNode(w));return}
+var s=document.createElement("span");s.textContent=w;if(node.classList&&node.classList.contains("h"))s.className="hl";words.push(s);f.appendChild(s)});
+c.replaceWith(f)}else if(c.nodeType===1)split(c)})})(rev);
+$$("#rev em").forEach(function(e){e.style.fontStyle="normal"});
+
+/* efek miring 3D mengikuti mouse */
+$$(".tilt").forEach(function(el){var m=+el.dataset.t||8;
+el.addEventListener("pointermove",function(e){if(reduce||!desk())return;var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+el.style.transform="perspective(900px) rotateY("+(x*m)+"deg) rotateX("+(-y*m)+"deg)"});
+el.addEventListener("pointerleave",function(){el.style.transform=""})});
+
+/* hitung angka saat terlihat */
+var cnt=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cnt.unobserve(e.target);
+var t=+e.target.dataset.n,v=0,st=Math.max(1,Math.ceil(t/40));
+var id=setInterval(function(){v=Math.min(t,v+st);e.target.textContent=v;if(v>=t)clearInterval(id)},35)})},{threshold:.8});
+$$(".stats b").forEach(function(b){cnt.observe(b)});
+
+/* langkah aktif di tengah layar */
+var steps=$$(".step");
+/* nav titik */
+var ids=["a","b","c","hs","e"],dots=$$("#nav a");
+
+var bar=$("#bar"),track=$("#track"),hs=$("#hs"),tick=false;
+function onScroll(){
+var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+bar.style.width=(h>0?y/h*100:0)+"%";
+var r=rev.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(innerHeight*.5+r.height*.5)));
+var upto=Math.floor(p*words.length);words.forEach(function(w,i){w.classList.toggle("on",i<upto)});
+var mid=innerHeight*.5;steps.forEach(function(s){var b=s.getBoundingClientRect();s.classList.toggle("on",b.top<mid&&b.bottom>mid)});
+if(desk()){var b=hs.getBoundingClientRect(),total=hs.offsetHeight-innerHeight,pr=Math.min(1,Math.max(0,-b.top/total));
+track.style.transform="translateX("+(-pr*Math.max(0,track.scrollWidth-innerWidth))+"px)"}else track.style.transform="";
+var cur=0;ids.forEach(function(id,i){if(document.getElementById(id).getBoundingClientRect().top<innerHeight*.5)cur=i});
+dots.forEach(function(d,i){d.classList.toggle("on",i===cur)});
+tick=false}
+addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener("resize",onScroll);onScroll();
+$("#top").addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})});
+})();
+</script>
+</body>
+</html>
